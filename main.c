@@ -1,16 +1,16 @@
 #include <stdio.h>
 
 int main(void) {
-    int input_sec;
-    int min, sec;
+    int year;
+    int is_leap;
 
-    printf("input the second: ");
-    scanf("%i", &input_sec);
+    printf("input the year ");
+    scanf("%i", &year);
 
-    min = input_sec / 60;
-    sec = input_sec % 60;
+    // 윤년 조건: (4로 나누어 떨어짐 AND 100으로 안 나누어 떨어짐) OR (400으로 나누어 떨어짐)
+    is_leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
 
-    printf("the time is %i:%i\n", min, sec);
+    printf("is the year %i the leap year?: %i\n", year, is_leap);
 
     return 0;
 }
