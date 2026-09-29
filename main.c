@@ -1,16 +1,20 @@
 #include <stdio.h>
 
 int main(void) {
-    int year;
-    int is_leap;
+    unsigned int x;
+    int b;
 
-    printf("input the year ");
-    scanf("%i", &year);
+    printf("input a number: ");
+    scanf("%u", &x);
 
-    // 윤년 조건: (4로 나누어 떨어짐 AND 100으로 안 나누어 떨어짐) OR (400으로 나누어 떨어짐)
-    is_leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    // 숫자를 오른쪽으로 한 칸씩(비트 이동) 밀면서 1이 있는지 확인하는 반복문
+    for (b = 0; x != 0; x >>= 1) {
+        if (x & 1) {
+            b++;
+        }
+    }
 
-    printf("is the year %i the leap year?: %i\n", year, is_leap);
+    printf("The result is %i\n", b);
 
     return 0;
 }
